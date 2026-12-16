@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "eb00dd79bd4eb37a4a35dc281e13359e75efec989125bfe4bafac2e74b607ad5",
-      "source": {
-        "revision": "cde1f3ef670347f3449937f03351132f4c32ddba",
-        "path": "README.md",
-        "sha256": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2",
-        "authors": [
-          "David Singmaster"
-        ],
-        "locator": "Research Problems, 1971, pp. 385–386. Singmaster restates the conjecture in Section 1, opening sentence, p. 295 of his 1975 paper. The exact quantifiers appear in Conjecture 1.1 of arXiv:2106.03335v1.",
-        "prior_credit": "Singmaster posed the uniform bound and exhibited Fibonacci families with repeated coefficients. Matomäki, Radziwiłł, Shao, Tao and Teräväinen proved an upper bound of two positions in a specified interior half and four across both halves for sufficiently large values."
-      },
       "reading": {
         "en": {
           "statement": "For each natural number $t>1$, let $N(t)$ be the number of positions $(n,k)$ in Pascal’s triangle with $1\\le k<n$ and $\\binom{n}{k}=t$. Does there exist a natural number $C$, independent of $t$, such that $N(t)\\le C$ for every natural number $t>1$?",
@@ -35,7 +23,43 @@
           "title": "辛格马斯特关于杨辉三角中数值出现次数的猜想",
           "value": "形式化答案将判定杨辉三角中每个大于一的数值的出现次数能否由同一个常数控制。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "两条外边的系数为一，排除它们不影响 t > 1 的计数。左右镜像列互异时各记一次，中线位置只记一次。",
+        "correspondence": {
+          "conclusion": "存在一个自然数 C，使每个大于一的自然数 t 都满足 N(t) ≤ C。逐值有限性由二项式系数的行内性质给出。",
+          "correspondence": "取 v1 的 m 为题面 k，Lean 的 Nat.choose 和行列坐标与公式 (1.1) 对应。两种语言使用同一量词顺序和计数范围。",
+          "definitions": "N(t) 统计每个有序位置对，Lean 的 solutions t 以自然数有序对组成集合，用 ncard 给出其有限基数。",
+          "hypotheses": "行、列、数值属于自然数，列满足 1 ≤ k < n，且数值大于一。1975 年回述的有界性按 2021 年 v1 的精确定义录入。",
+          "reviewer": "site-review-IRbiwzJXSrtcJ0VmqYcV2GZh6uYUtYPhmglIok1mZ80",
+          "scope": "登记整个三角的统一有界性。1975 年第 298 页提出上界为 10 的更强猜想。v1 定理 1.3 给出充分大的 t 在指定内区的上界。",
+          "source_statement": "1975 年第 295 页第 1 节首句把有界性归于作者自己的引文 6。第 298 页引文 6 定位 1971 年原刊。arXiv:2106.03335v1 的猜想 1.1 给出精确问题。"
+        },
+        "dependencies": "来源归属依赖 1975 年作者原件及其引文 6。定义、量词和范围依赖 2021 年 v1。形式对应检查使用冻结 Lean 源码和管理登记。",
+        "domains": "t、n、k、C 都是自然数，0 和 1 由 t > 1 排除。计入所有 1 ≤ k < n 的列。",
+        "evidence": {
+          "audit_sha256": "f966cd4f3fbfaa296d53b2d05fd1fe05a9743a59f0bb48342e3979336177787a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b2515826bfa335e5c982f53c5b4c4987ba596d90f589b781d7edaf9db2292d67"
+        },
+        "nonvacuity": "对每个 t > 1，边内一格 (t,1) 是解。t = 2 只有一个中线位置，v1 公式 (1.2) 列出 3003 的八个位置。",
+        "preparer": "site-publication-cde1f3ef670347f3449937f03351132f4c32ddba",
+        "reviewer": "site-review-IRbiwzJXSrtcJ0VmqYcV2GZh6uYUtYPhmglIok1mZ80",
+        "source_sha256": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2",
+        "target_digest": "eb00dd79bd4eb37a4a35dc281e13359e75efec989125bfe4bafac2e74b607ad5"
+      },
+      "source": {
+        "authors": [
+          "David Singmaster"
+        ],
+        "locator": "Research Problems, 1971, pp. 385–386. Singmaster restates the conjecture in Section 1, opening sentence, p. 295 of his 1975 paper. The exact quantifiers appear in Conjecture 1.1 of arXiv:2106.03335v1.",
+        "path": "README.md",
+        "prior_credit": "Singmaster posed the uniform bound and exhibited Fibonacci families with repeated coefficients. Matomäki, Radziwiłł, Shao, Tao and Teräväinen proved an upper bound of two positions in a specified interior half and four across both halves for sufficiently large values.",
+        "revision": "cde1f3ef670347f3449937f03351132f4c32ddba",
+        "sha256": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2"
+      },
+      "state": "ready",
+      "target_digest": "eb00dd79bd4eb37a4a35dc281e13359e75efec989125bfe4bafac2e74b607ad5"
     }
   }
 }
