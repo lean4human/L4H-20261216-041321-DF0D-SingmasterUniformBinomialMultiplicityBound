@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $t>1$",
+      "id": "value-domain",
+      "lean_fragment": "∀ t : ℕ, t > 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $N(t)$ be the number of positions $(n,k)$ in Pascal’s triangle with $1\\le k<n$ and $\\binom{n}{k}=t$.",
+      "id": "position-count",
+      "lean_fragment": "  let solutions (t : ℕ) : Set (ℕ × ℕ) :=\n    {p | 1 ≤ p.2 ∧ p.2 < p.1 ∧ Nat.choose p.1 p.2 = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct positions $(n,k)$ and $(n,n-k)$ are counted separately. The middle position is counted once when $2k=n$.",
+      "id": "reflection",
+      "lean_fragment": "{p | 1 ≤ p.2 ∧ p.2 < p.1 ∧ Nat.choose p.1 p.2 = t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a natural number $C$, independent of $t$, such that $N(t)\\le C$ for every natural number $t>1$?",
+      "id": "uniform-bound",
+      "lean_fragment": "∃ C : ℕ, ∀ t : ℕ, t > 1 →\n    (solutions t).Finite ∧ (solutions t).ncard ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cde1f3ef670347f3449937f03351132f4c32ddba",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition counts positions by row and column across the whole triangle. Its proof would supply a uniform bound, and its disproof would establish that every candidate bound is exceeded by some value.",
+      "credit": "David Singmaster posed the boundedness conjecture in 1971, as he recounts in his 1975 paper, which also exhibits Fibonacci families of repeated coefficients. Kaisa Matomäki, Maksym Radziwiłł, Xuancheng Shao, Terence Tao, and Joni Teräväinen state the full conjecture precisely and prove an interior bound for sufficiently large values.",
+      "motivation": "The same number can occupy several positions in Pascal’s triangle. For example, 3003 occupies eight. The question asks whether a single bound controls the number of such positions for every integer greater than one.",
+      "statement": "For each natural number $t>1$, let $N(t)$ be the number of positions $(n,k)$ in Pascal’s triangle with $1\\le k<n$ and $\\binom{n}{k}=t$. Does there exist a natural number $C$, independent of $t$, such that $N(t)\\le C$ for every natural number $t>1$?",
+      "title": "Singmaster’s Conjecture on the Multiplicity of Entries in Pascal’s Triangle"
+    },
+    "zh": {
+      "contribution": "Lean 命题用行号和列号登记杨辉三角中的位置。证明该命题将给出统一上界，证明其否定将表明每个候选上界都有数值的出现次数超过它。",
+      "credit": "David Singmaster 在 1975 年的论文中回述了自己于 1971 年提出的有界性猜想，并给出系数重复出现的斐波那契数族。Kaisa Matomäki、Maksym Radziwiłł、Xuancheng Shao、Terence Tao 与 Joni Teräväinen 给出了全三角猜想的精确表述，并证明了数值充分大时的内区上界。",
+      "motivation": "同一个数可以出现在杨辉三角的多个位置。例如，3003 出现八次。这个问题询问是否存在同一个常数，能约束每个大于一的整数的出现次数。",
+      "statement": "对每个大于 $1$ 的自然数 $t$，令 $N(t)$ 为杨辉三角中满足 $1\\le k<n$ 且 $\\binom{n}{k}=t$ 的位置 $(n,k)$ 的个数。是否存在一个与 $t$ 无关的自然数 $C$，使得每个大于 $1$ 的自然数 $t$ 都满足 $N(t)\\le C$？",
+      "title": "辛格马斯特关于杨辉三角中数值出现次数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-041321-DF0D-SingmasterUniformBinomialMultiplicityBound",
+  "review_scope": {
+    "boundary_cases": "两条外边的系数为一，排除它们不影响 t > 1 的计数。左右镜像列互异时各记一次，中线位置只记一次。",
+    "correspondence": {
+      "conclusion": "存在一个自然数 C，使每个大于一的自然数 t 都满足 N(t) ≤ C。逐值有限性由二项式系数的行内性质给出。",
+      "correspondence": "取 v1 的 m 为题面 k，Lean 的 Nat.choose 和行列坐标与公式 (1.1) 对应。两种语言使用同一量词顺序和计数范围。",
+      "definitions": "N(t) 统计每个有序位置对，Lean 的 solutions t 以自然数有序对组成集合，用 ncard 给出其有限基数。",
+      "hypotheses": "行、列、数值属于自然数，列满足 1 ≤ k < n，且数值大于一。1975 年回述的有界性按 2021 年 v1 的精确定义录入。",
+      "reviewer": "site-review-IRbiwzJXSrtcJ0VmqYcV2GZh6uYUtYPhmglIok1mZ80",
+      "scope": "登记整个三角的统一有界性。1975 年第 298 页提出上界为 10 的更强猜想。v1 定理 1.3 给出充分大的 t 在指定内区的上界。",
+      "source_statement": "1975 年第 295 页第 1 节首句把有界性归于作者自己的引文 6。第 298 页引文 6 定位 1971 年原刊。arXiv:2106.03335v1 的猜想 1.1 给出精确问题。"
+    },
+    "dependencies": "来源归属依赖 1975 年作者原件及其引文 6。定义、量词和范围依赖 2021 年 v1。形式对应检查使用冻结 Lean 源码和管理登记。",
+    "domains": "t、n、k、C 都是自然数，0 和 1 由 t > 1 排除。计入所有 1 ≤ k < n 的列。",
+    "nonvacuity": "对每个 t > 1，边内一格 (t,1) 是解。t = 2 只有一个中线位置，v1 公式 (1.2) 列出 3003 的八个位置。",
+    "preparer": "site-publication-cde1f3ef670347f3449937f03351132f4c32ddba",
+    "reviewer": "site-review-IRbiwzJXSrtcJ0VmqYcV2GZh6uYUtYPhmglIok1mZ80",
+    "source_sha256": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2",
+    "target_digest": "eb00dd79bd4eb37a4a35dc281e13359e75efec989125bfe4bafac2e74b607ad5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Singmaster"
+    ],
+    "locator": "Research Problems, 1971, pp. 385–386. Singmaster restates the conjecture in Section 1, opening sentence, p. 295 of his 1975 paper. The exact quantifiers appear in Conjecture 1.1 of arXiv:2106.03335v1.",
+    "path": "README.md",
+    "prior_credit": "Singmaster posed the uniform bound and exhibited Fibonacci families with repeated coefficients. Matomäki, Radziwiłł, Shao, Tao and Teräväinen proved an upper bound of two positions in a specified interior half and four across both halves for sufficiently large values.",
+    "revision": "cde1f3ef670347f3449937f03351132f4c32ddba",
+    "sha256": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2"
+  },
+  "source_digest": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2",
+  "sources": {
+    "README.md": {
+      "sha256": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n  let solutions (t : ℕ) : Set (ℕ × ℕ) :=\n    {p | 1 ≤ p.2 ∧ p.2 < p.1 ∧ Nat.choose p.1 p.2 = t}\n  ∃ C : ℕ, ∀ t : ℕ, t > 1 →\n    (solutions t).Finite ∧ (solutions t).ncard ≤ C\n)\n",
+    "state": "preparing",
+    "target_digest": "eb00dd79bd4eb37a4a35dc281e13359e75efec989125bfe4bafac2e74b607ad5"
+  },
+  "target_id": "proposition"
+}

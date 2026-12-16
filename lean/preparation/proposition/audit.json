@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "门槛包括 t = 2，排除 0 与 1。v1 第 1 节说明边列处的系数为 1。",
+      "clause": "value-domain",
+      "conclusion": "上界约束覆盖每个满足前提的数值，嵌在同一外层存在量化的 C 之下。",
+      "definitions": "t 是二项式系数的数值。solutions t 按值取纤维，集合元素仍是独立的行列位置。",
+      "dependencies": "自然数上的大于一与至少为二等价。v1 猜想 1.1 和紧接其后的边缘说明确定这项范围。",
+      "hypotheses": "题面先约定 t 为自然数再限定 t > 1。固定稿和译文的数域相同，Lean 用自然数类型和严格不等式实现。",
+      "nonvacuity": "对所有合格 t，Nat.choose t 1 = t，故 (t,1) 是真实解，最小合格值 2 也包含在内。",
+      "quantifiers": "v1 猜想 1.1 的任意自然数 t ≥ 2 逐值量化，与 Lean 的全称自然数 t 及 t > 1 的蕴含前提等价。",
+      "scope_and_credit": "1975 年的作者自述确立有界性归属。精确的数域和下界由 2021 年 v1 补足，1971 年正文措辞仍待核。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k = 1 和 k = n−1 仍包含。k = 0、k = n 以及超出行宽的位置由集合定义排除。",
+      "clause": "position-count",
+      "conclusion": "solutions t 正是整张三角中具有指定数值的合法位置集。对其取自然数基数得到 N(t)。",
+      "definitions": "p.1 是行号，p.2 是列号。Nat.choose p.1 p.2 对应 v1 公式 (1.1) 的二项式系数。",
+      "dependencies": "Mathlib 的 Nat.choose 提供自然数二项式系数。Set (ℕ × ℕ) 保持位置身份，v1 公式 (1.1) 给出所求等式。",
+      "hypotheses": "由两个列不等式自动得到 n ≥ 2。冻结题面及 Lean 都要求 1 ≤ k < n 和系数等于 t。",
+      "nonvacuity": "t = 3 时 (3,1) 和 (3,2) 都属于集合，直接检验了两端可行列及其坐标顺序。",
+      "quantifiers": "对每个合格 t，集合推导式遍历所有自然数有序对 p，逐个检验列条件和系数等式。",
+      "scope_and_credit": "v1 公式 (1.4) 的半三角域服务于后续分析。猜想 1.1 和冻结目标使用公式 (1.1) 的全域。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 t = 2 时反射固定 (2,1)。在 v1 的式 (1.2) 中，(14,6) 与 (14,8) 均是 3003 的解。",
+      "clause": "reflection",
+      "conclusion": "非中线解在集合中有两个互异的位置，中线解仅有一个位置，集合的基数体现这两种情况。",
+      "definitions": "有序对的第二坐标决定列号。由 v1 公式 (1.3)，对称两列具有相同二项式系数。",
+      "dependencies": "反射论证用 v1 公式 (1.3) 与有序对的相等规则。重数使用位置集合的有限基数。",
+      "hypotheses": "在 1 ≤ k < n 时，n−k 也满足列范围。两坐标对相等恰发生在 2k = n。",
+      "nonvacuity": "按 n ≤ t 的有限范围复算 3003 得到八处位置。左右两半各有四处，且该值没有中线位置。",
+      "quantifiers": "每个合法位置各自参与计数。反射映射把固定 t 的解集合映回自身，每次反射保持原行号。",
+      "scope_and_credit": "全三角按位置计数由 v1 的 3003 枚举直接确认。作者 1971 年如何逐字说明对称位置仍待核。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若按大 t 理解渐近记号，可把有限多个小 t 的有限计数纳入最大值。等号允许某个 t 达到 C。",
+      "clause": "uniform-bound",
+      "conclusion": "若命题成立，所有合格值共享一个上界。因逐值有限，否定命题等价于每个候选 C 都可被某个 N(t) 超过。",
+      "definitions": "Lean 明列 (solutions t).Finite，再用 ncard 表示 N(t)。每个合法解满足 n ≤ choose n k = t，故有限性由行内单调性和对称性推出。",
+      "dependencies": "有限性使用 1 ≤ k < n 时二项式系数至少为 n。v1 第 1.5 节给出统一常数的记号约定，第 1 节还给出逐值上界。",
+      "hypotheses": "所有 t > 1 都满足冻结量词的前提。定理 1.3 的参数和充分大阈值只适用于它的内区结论。",
+      "nonvacuity": "3003 的八处位置迫使 C 至少为八，并提供可观察的计数下界。逐值有限性使 ncard 确实表示有限计数。",
+      "quantifiers": "Lean 先存在量化自然数 C，再全称量化 t。v1 猜想 1.1 的 O(1) 依第 1.5 节给出同一个常数，上取整即可得到自然数 C。",
+      "scope_and_credit": "1975 年第 298 页另猜上界为 10，并提到 8 或 12。v1 定理 1.3 在 0 < ε < 1 且 t 充分大时，只约束距边至少 B(n) 的内区，其中 B(n)=exp((log n)^(2/3+ε))。左半上界二，双侧上界四，注 1.5 保留边缘带问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b2515826bfa335e5c982f53c5b4c4987ba596d90f589b781d7edaf9db2292d67",
+  "repository": "lean4human/L4H-20261216-041321-DF0D-SingmasterUniformBinomialMultiplicityBound",
+  "reviewer_operation": "site-review-IRbiwzJXSrtcJ0VmqYcV2GZh6uYUtYPhmglIok1mZ80",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "独立核读作者 1975 年定稿第 295 页第 1 节首句 “In [6], I have conjectured that the number of times an integer can occur as a binomial coefficient is bounded.” 第 298 页 [6] 列 David Singmaster 的 How Often Does an Integer Occur as a Binomial Coefficient?，Amer. Math. Monthly 78 (1971)，385–386 页。Crossref 补证卷期、1971 年 4 月和 DOI，arXiv:2106.03335v1 第 1 节及 [22] 再次明确归属。1971 年正文尚未取得，因此逐字措辞、该版如何处理边缘或对称，以及是否提出其他子问均未核实。冻结稿第 1 节题面采用 2021 年 v1 猜想 1.1 的精确重述。公式 (1.1) 至 (1.4) 和第 1.5 节可完整核定量词、全三角位置及统一上界。1975 年第 298 页的固定十次猜想和 v1 定理 1.3 的内区定理各有独立范围。同版管理记录的英中文题面、假设共 36 处公式，均用 KaTeX 0.19.1 严格渲染通过。管理标签含唯一主形式 conjecture、research-paper、number-theory、combinatorics 和 classic-problems。1971 引文的 origin、2021-06-07 的 open-as-of 及定理 1.3 的背景引文均与固定来源相符。本次核对冻结 Lean 的源码对应关系，编译和题仓验收由正式 CI 提供。",
+  "source_digest": "7987b740905b5c3126a42e813cc2859ab2c92c054c3f3fd19ce6ff694c0633b2",
+  "target_id": "proposition"
+}
